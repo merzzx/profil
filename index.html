@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Aeterna · Kenangan Angkatan 10</title>
+  <!-- Font & icon (optional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fcf9f7;
+      color: #1e1e1e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- COLOR PALETTE (Merah–Putih + aksen emas & abu gelap) ----- */
+    :root {
+      --merah: #b71c1c;
+      --merah-grad: #c62828;
+      --merah-muda: #ef5350;
+      --putih: #ffffff;
+      --putih-gelap: #f8f5f2;
+      --emas: #d4af37;
+      --emas-muda: #e8c84a;
+      --abu-gelap: #2d2d2d;
+      --abu-medium: #5a5a5a;
+      --abu-ringan: #e0dedc;
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.02);
+      --shadow-hover: 0 24px 40px rgba(183, 28, 28, 0.12), 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ----- HERO SECTION (gradasi merah elegan) ----- */
+    .hero {
+      background: linear-gradient(145deg, #a31515 0%, #b71c1c 45%, #c62828 80%, #d32f2f 100%);
+      padding: 80px 0 72px;
+      text-align: center;
+      color: var(--putih);
+      position: relative;
+      border-bottom: 4px solid var(--emas);
+      box-shadow: inset 0 -2px 12px rgba(0,0,0,0.1);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--emas), var(--emas-muda), var(--emas));
+      opacity: 0.6;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--emas-muda);
+      font-weight: 600;
+      text-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+    }
+
+    .hero .subtitle {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-top: 4px;
+      opacity: 0.95;
+      letter-spacing: 1px;
+      background: rgba(255,255,255,0.08);
+      display: inline-block;
+      padding: 6px 28px;
+      border-radius: 40px;
+      backdrop-filter: blur(2px);
+    }
+
+    .hero .subtitle small {
+      font-weight: 300;
+      opacity: 0.8;
+      font-size: 1.1rem;
+    }
+
+    .hero .btn-kenangan {
+      margin-top: 32px;
+      display: inline-block;
+      background: var(--putih);
+      color: var(--merah);
+      font-weight: 700;
+      font-size: 1.2rem;
+      padding: 14px 44px;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero .btn-kenangan i {
+      margin-right: 10px;
+      color: var(--emas);
+    }
+
+    .hero .btn-kenangan:hover {
+      transform: scale(1.04) translateY(-3px);
+      background: #fffdfa;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+      border-color: var(--emas);
+    }
+
+    /* ----- QUOTE SECTION ----- */
+    .quote-section {
+      background: var(--putih-gelap);
+      padding: 48px 20px 40px;
+      border-bottom: 1px solid var(--abu-ringan);
+      position: relative;
+    }
+
+    .quote-section blockquote {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.5rem;
+      font-weight: 500;
+      text-align: center;
+      color: var(--abu-gelap);
+      line-height: 1.6;
+      padding: 0 16px;
+      border-left: 6px solid var(--emas);
+      padding-left: 28px;
+      background: rgba(212, 175, 55, 0.02);
+      border-radius: 0 20px 20px 0;
+    }
+
+    .quote-section blockquote i {
+      color: var(--emas);
+      margin-right: 10px;
+      font-size: 2rem;
+      vertical-align: middle;
+    }
+
+    .quote-section .author {
+      margin-top: 16px;
+      font-weight: 600;
+      color: var(--abu-medium);
+      letter-spacing: 1px;
+    }
+
+    /* ----- GALLERY / CARD GRID ----- */
+    .gallery-section {
+      padding: 56px 0 72px;
+      background: #fffbf9;
+    }
+
+    .gallery-section h2 {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--abu-gelap);
+      letter-spacing: 2px;
+    }
+
+    .gallery-section h2 i {
+      color: var(--merah);
+      margin-right: 10px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 24px;
+      margin-top: 28px;
+    }
+
+    /* card style */
+    .card {
+      background-color: var(--putih);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .card:hover {
+      transform: scale(1.02) translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(212, 175, 55, 0.15);
+    }
+
+    .card-img-wrapper {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background: #e0dcd8;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-img-wrapper img {
+      transform: scale(1.03);
+    }
+
+    /* label "foto" untuk penanda tempat link foto */
+    .card-img-wrapper .photo-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #f0ece8, #e2dbd4);
+      color: var(--abu-medium);
+      font-weight: 500;
+      font-size: 1rem;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-img-wrapper .photo-placeholder i {
+      font-size: 2.6rem;
+      color: var(--emas);
+      opacity: 0.5;
+    }
+
+    .card-content {
+      padding: 20px 18px 22px;
+      background: white;
+      flex: 1;
+      border-top: 1px solid #f0ece8;
+    }
+
+    .card-content h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--merah);
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .card-content p {
+      color: var(--abu-medium);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      background: var(--abu-gelap);
+      color: #d4d0cc;
+      padding: 40px 20px 28px;
+      text-align: center;
+      border-top: 4px solid var(--emas);
+    }
+
+    .footer .footer-content {
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    .footer .footer-content strong {
+      color: var(--emas-muda);
+      font-weight: 600;
+    }
+
+    .footer .footer-content i {
+      margin: 0 6px;
+      color: var(--emas);
+    }
+
+    /* ----- LIGHTBOX (pop-up foto) ----- */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: opacity 0.25s;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 28px;
+      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      object-fit: contain;
+      background: #1a1a1a;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      color: var(--putih);
+      font-size: 3rem;
+      font-weight: 300;
+      cursor: pointer;
+      transition: 0.2s;
+      background: rgba(0,0,0,0.3);
+      width: 60px;
+      height: 60px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .lightbox-close:hover {
+      background: var(--merah);
+      transform: scale(1.1);
+      border-color: var(--emas);
+    }
+
+    /* ----- RESPONSIVE (mobile first) ----- */
+    @media (max-width: 860px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 16px;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .hero .subtitle {
+        font-size: 1.2rem;
+        padding: 4px 20px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero {
+        padding: 56px 0 48px;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+      }
+      .hero .subtitle {
+        font-size: 1.0rem;
+        padding: 4px 14px;
+      }
+      .hero .btn-kenangan {
+        font-size: 1rem;
+        padding: 12px 28px;
+        margin-top: 24px;
+      }
+      .quote-section blockquote {
+        font-size: 1.2rem;
+        padding-left: 16px;
+      }
+      .gallery-section h2 {
+        font-size: 1.8rem;
+      }
+      .lightbox-close {
+        top: 16px;
+        right: 16px;
+        width: 48px;
+        height: 48px;
+        font-size: 2.2rem;
+      }
+    }
+
+    /* extra smooth */
+    a, button, .card, .btn-kenangan {
+      transition: all 0.2s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO SECTION ===== -->
+  <header class="hero" id="home">
+    <div class="container">
+      <h1><span>AETERNA</span> · Angkatan 10</h1>
+      <div class="subtitle">
+        PROGSUS Tahfidz Qur'an <small>SMPIP Baitul Maal</small>
+      </div>
+      <a href="#gallery" class="btn-kenangan"><i class="fas fa-images"></i> Lihat Kenangan</a>
+    </div>
+  </header>
+
+  <!-- ===== QUOTE SECTION ===== -->
+  <section class="quote-section">
+    <blockquote>
+      <i class="fas fa-quote-left"></i> “Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain. Perpisahan bukan akhir, melainkan awal dari perjuangan baru. Teruslah menjadi cahaya.”
+      <div class="author">— Aeterna, Angkatan 10</div>
+    </blockquote>
+  </section>
+
+  <!-- ===== GALLERY SECTION ===== -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <h2><i class="fas fa-camera-retro"></i> Kenangan Berharga</h2>
+      <div class="gallery-grid">
+
+        <!-- ========== KARTU 1 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="Foto1.png" alt="Momen Ujian Sekolah">
+            <!-- placeholder link: ganti dengan url foto asli -->
+            <div class="photo-placeholder" style="display:none;"> <!-- fallback jika img gagal, namun placehold tetap tampil -->
+            </div>
+          </div>
+          <div class="card-content">
+            <h3>DAY 1 / 4 MAY</h3>
+            <p>MTK DAN PKN</p>
+          </div>
+        </div>
+
+        <!-- ========== KARTU 2 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="FOTO2.png" alt="Momen Ujian Sekolah">
+          </div>
+          <div class="card-content">
+            <h3>DAY 2 / 5 MAY</h3>
+            <p>IPA DANN PAI</p>
+          </div>
+        </div>
+
+        <!-- ========== KARTU 3 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="FOTO3.png" alt="Momen Ujian Sekolah">
+          </div>
+          <div class="card-content">
+            <h3>DAY 3 / 6 MAY</h3>
+            <p>BAHASA INDONESIA DAN INGGRIS</p>
+          </div>
+        </div>
+
+        <!-- ========== KARTU 4 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="FOTO4.png" alt="Momen Ujian Sekolah">
+          </div>
+          <div class="card-content">
+            <h3>DAY 4 / 7 MAY</h3>
+            <p>BAHASA ARAB SBK DAN TIK</p>
+          </div>
+        </div>
+
+        <!-- ========== KARTU 5 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="FOTO5.png" alt="Momen Ujian Sekolah">
+          </div>
+          <div class="card-content">
+            <h3>DAY 5 / 8 MAY</h3>
+            <p>IPS DAN PJOK</p>
+          </div>
+        </div>
+
+        <!-- ========== KARTU 6 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="FOTO6.png" alt="BONUSS">
+          </div>
+          <div class="card-content">
+            <h3>BONUSS</h3>
+            <p>PJOK SUSAH AMAT WOII</p>
+          </div>
+        </div>
+
+      </div> <!-- end .gallery-grid -->
+    </div> <!-- end .container -->
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <i class="fas fa-graduation-cap"></i> <strong>Aeterna</strong> — Angkatan 10 <i class="fas fa-asterisk"></i> Lulus 2026 <br>
+      <span style="font-weight:300; opacity:0.7;">PROGSUS Tahfidz Qur'an · SMPIP Baitul Maal</span>
+    </div>
+  </footer>
+
+  <!-- ===== LIGHTBOX overlay ===== -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" src="" alt="foto kenangan">
+  </div>
+
+  <script>
+    // ----- SMOOTH SCROLLING (untuk tombol "Lihat Kenangan") -----
+    document.querySelector('.btn-kenangan')?.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector('#gallery');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    // ----- LIGHTBOX (pop-up foto) -----
+    function openLightbox(cardElement) {
+      const img = cardElement.querySelector('img');
+      if (!img) return;
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      if (lightbox && lightboxImg) {
+        // ambil src dari img di dalam kartu
+        const src = img.getAttribute('src');
+        if (src) {
+          lightboxImg.setAttribute('src', src);
+          lightbox.classList.add('active');
+          document.body.style.overflow = 'hidden'; // prevent scroll
+        }
+      }
+    }
+
+    // tutup lightbox (via tombol X atau klik background)
+    function closeLightbox(e) {
+      const lightbox = document.getElementById('lightbox');
+      if (!lightbox) return;
+
+      // jika klik di background (selain gambar), atau tombol close
+      if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+        const lightboxImg = document.getElementById('lightbox-img');
+        if (lightboxImg) lightboxImg.setAttribute('src', '');
+      }
+    }
+
+    // tambahan: tekan ESC untuk menutup lightbox
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox && lightbox.classList.contains('active')) {
+          lightbox.classList.remove('active');
+          document.body.style.overflow = '';
+          const lightboxImg = document.getElementById('lightbox-img');
+          if (lightboxImg) lightboxImg.setAttribute('src', '');
+        }
+      }
+    });
+
+    // highlight: setiap kartu foto diklik (pembesaran) via onclick di img-wrapper
+    // pastikan tidak konflik dengan hover
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Aeterna · Kenangan Angkatan 10</title>
+  <!-- Font & icon (optional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fcf9f7;
+      color: #1e1e1e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- COLOR PALETTE (Merah–Putih + aksen emas & abu gelap) ----- */
+    :root {
+      --merah: #b71c1c;
+      --merah-grad: #c62828;
+      --merah-muda: #ef5350;
+      --putih: #ffffff;
+      --putih-gelap: #f8f5f2;
+      --emas: #d4af37;
+      --emas-muda: #e8c84a;
+      --abu-gelap: #2d2d2d;
+      --abu-medium: #5a5a5a;
+      --abu-ringan: #e0dedc;
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.02);
+      --shadow-hover: 0 24px 40px rgba(183, 28, 28, 0.12), 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ----- HERO SECTION (gradasi merah elegan) ----- */
+    .hero {
+      background: linear-gradient(145deg, #a31515 0%, #b71c1c 45%, #c62828 80%, #d32f2f 100%);
+      padding: 80px 0 72px;
+      text-align: center;
+      color: var(--putih);
+      position: relative;
+      border-bottom: 4px solid var(--emas);
+      box-shadow: inset 0 -2px 12px rgba(0,0,0,0.1);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--emas), var(--emas-muda), var(--emas));
+      opacity: 0.6;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--emas-muda);
+      font-weight: 600;
+      text-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+    }
+
+    .hero .subtitle {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-top: 4px;
+      opacity: 0.95;
+      letter-spacing: 1px;
+      background: rgba(255,255,255,0.08);
+      display: inline-block;
+      padding: 6px 28px;
+      border-radius: 40px;
+      backdrop-filter: blur(2px);
+    }
+
+    .hero .subtitle small {
+      font-weight: 300;
+      opacity: 0.8;
+      font-size: 1.1rem;
+    }
+
+    .hero .btn-kenangan {
+      margin-top: 32px;
+      display: inline-block;
+      background: var(--putih);
+      color: var(--merah);
+      font-weight: 700;
+      font-size: 1.2rem;
+      padding: 14px 44px;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero .btn-kenangan i {
+      margin-right: 10px;
+      color: var(--emas);
+    }
+
+    .hero .btn-kenangan:hover {
+      transform: scale(1.04) translateY(-3px);
+      background: #fffdfa;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+      border-color: var(--emas);
+    }
+
+    /* ----- QUOTE SECTION ----- */
+    .quote-section {
+      background: var(--putih-gelap);
+      padding: 48px 20px 40px;
+      border-bottom: 1px solid var(--abu-ringan);
+      position: relative;
+    }
+
+    .quote-section blockquote {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.5rem;
+      font-weight: 500;
+      text-align: center;
+      color: var(--abu-gelap);
+      line-height: 1.6;
+      padding: 0 16px;
+      border-left: 6px solid var(--emas);
+      padding-left: 28px;
+      background: rgba(212, 175, 55, 0.02);
+      border-radius: 0 20px 20px 0;
+    }
+
+    .quote-section blockquote i {
+      color: var(--emas);
+      margin-right: 10px;
+      font-size: 2rem;
+      vertical-align: middle;
+    }
+
+    .quote-section .author {
+      margin-top: 16px;
+      font-weight: 600;
+      color: var(--abu-medium);
+      letter-spacing: 1px;
+    }
+
+    /* ----- GALLERY / CARD GRID ----- */
+    .gallery-section {
+      padding: 56px 0 72px;
+      background: #fffbf9;
+    }
+
+    .gallery-section h2 {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--abu-gelap);
+      letter-spacing: 2px;
+    }
+
+    .gallery-section h2 i {
+      color: var(--merah);
+      margin-right: 10px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 24px;
+      margin-top: 28px;
+    }
+
+    /* card style */
+    .card {
+      background-color: var(--putih);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .card:hover {
+      transform: scale(1.02) translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(212, 175, 55, 0.15);
+    }
+
+    .card-img-wrapper {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background: #e0dcd8;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-img-wrapper img {
+      transform: scale(1.03);
+    }
+
+    /* label "foto" untuk penanda tempat link foto */
+    .card-img-wrapper .photo-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #f0ece8, #e2dbd4);
+      color: var(--abu-medium);
+      font-weight: 500;
+      font-size: 1rem;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-img-wrapper .photo-placeholder i {
+      font-size: 2.6rem;
+      color: var(--emas);
+      opacity: 0.5;
+    }
+
+    .card-content {
+      padding: 20px 18px 22px;
+      background: white;
+      flex: 1;
+      border-top: 1px solid #f0ece8;
+    }
+
+    .card-content h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--merah);
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .card-content p {
+      color: var(--abu-medium);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      background: var(--abu-gelap);
+      color: #d4d0cc;
+      padding: 40px 20px 28px;
+      text-align: center;
+      border-top: 4px solid var(--emas);
+    }
+
+    .footer .footer-content {
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    .footer .footer-content strong {
+      color: var(--emas-muda);
+      font-weight: 600;
+    }
+
+    .footer .footer-content i {
+      margin: 0 6px;
+      color: var(--emas);
+    }
+
+    /* ----- LIGHTBOX (pop-up foto) ----- */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: opacity 0.25s;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 28px;
+      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      object-fit: contain;
+      background: #1a1a1a;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      color: var(--putih);
+      font-size: 3rem;
+      font-weight: 300;
+      cursor: pointer;
+      transition: 0.2s;
+      background: rgba(0,0,0,0.3);
+      width: 60px;
+      height: 60px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .lightbox-close:hover {
+      background: var(--merah);
+      transform: scale(1.1);
+      border-color: var(--emas);
+    }
+
+    /* ----- RESPONSIVE (mobile first) ----- */
+    @media (max-width: 860px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 16px;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .hero .subtitle {
+        font-size: 1.2rem;
+        padding: 4px 20px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero {
+        padding: 56px 0 48px;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+      }
+      .hero .subtitle {
+        font-size: 1.0rem;
+        padding: 4px 14px;
+      }
+      .hero .btn-kenangan {
+        font-size: 1rem;
+        padding: 12px 28px;
+        margin-top: 24px;
+      }
+      .quote-section blockquote {
+        font-size: 1.2rem;
+        padding-left: 16px;
+      }
+      .gallery-section h2 {
+        font-size: 1.8rem;
+      }
+      .lightbox-close {
+        top: 16px;
+        right: 16px;
+        width: 48px;
+        height: 48px;
+        font-size: 2.2rem;
+      }
+    }
+
+    /* extra smooth */
+    a, button, .card, .btn-kenangan {
+      transition: all 0.2s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO SECTION ===== -->
+  <header class="hero" id="home">
+    <div class="container">
+      <h1><span>AETERNA</span> · Angkatan 10</h1>
+      <div class="subtitle">
+        PROGSUS Tahfidz Qur'an <small>SMPIP Baitul Maal</small>
+      </div>
+      <a href="#gallery" class="btn-kenangan"><i class="fas fa-images"></i> Lihat Kenangan</a>
+    </div>
+  </header>
+
+  <!-- ===== QUOTE SECTION ===== -->
+  <section class="quote-section">
+    <blockquote>
+      <i class="fas fa-quote-left"></i> “Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain. Perpisahan bukan akhir, melainkan awal dari perjuangan baru. Teruslah menjadi cahaya.”
+      <div class="author">— Aeterna, Angkatan 10</div>
+    </blockquote>
+  </section>
+
+  <!-- ===== GALLERY SECTION ===== -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <h2><i class="fas fa-camera-retro"></i> Kenangan Berharga</h2>
+      <div class="gallery-grid">
+
+        <!-- ========== KARTU 1 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="Foto1.png" alt="Momen Ujian Sekolah">
+            <!-- placeholder link: ganti dengan url foto asli -->
+            <div class="photo-placeholder" style="display:none;"> <!-- fallback jika img gagal, namun placehold tetap tampil -->
+            </div>
+          </div>
+          <div class="card-content">
+            <h3>DAY 1 / 4 MAY</h3>
+            <p>MTK DAN PKN</p>
+          </div>
+        </div>
+
+        <!-- ========== KARTU 2 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="FOTO2.png" alt="Momen Ujian Sekolah">
+          </div>
+          <div class="card-content">
+            <h3>DAY 2 / 5 MAY</h3>
+            <p>IPA DANN PAI</p>
+          </div>
+        </div>
+
+        <!-- ========== KARTU 3 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="FOTO3.png" alt="Momen Ujian Sekolah">
+          </div>
+          <div class="card-content">
+            <h3>DAY 3 / 6 MAY</h3>
+            <p>BAHASA INDONESIA DAN INGGRIS</p>
+          </div>
+        </div>
+
+        <!-- ========== KARTU 4 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="FOTO4.png" alt="Momen Ujian Sekolah">
+          </div>
+          <div class="card-content">
+            <h3>DAY 4 / 7 MAY</h3>
+            <p>BAHASA ARAB SBK DAN TIK</p>
+          </div>
+        </div>
+
+        <!-- ========== KARTU 5 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="FOTO5.png" alt="Momen Ujian Sekolah">
+          </div>
+          <div class="card-content">
+            <h3>DAY 5 / 8 MAY</h3>
+            <p>IPS DAN PJOK</p>
+          </div>
+        </div>
+
+        <!-- ========== KARTU 6 ========== -->
+        <div class="card">
+          <div class="card-img-wrapper" onclick="openLightbox(this)">
+            <!-- ★ GANTI LINK FOTO DI SINI (src="...") ★ -->
+            <img src="FOTO6.png" alt="BONUSS">
+          </div>
+          <div class="card-content">
+            <h3>BONUSS</h3>
+            <p>PJOK SUSAH AMAT WOII</p>
+          </div>
+        </div>
+
+      </div> <!-- end .gallery-grid -->
+    </div> <!-- end .container -->
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <i class="fas fa-graduation-cap"></i> <strong>Aeterna</strong> — Angkatan 10 <i class="fas fa-asterisk"></i> Lulus 2026 <br>
+      <span style="font-weight:300; opacity:0.7;">PROGSUS Tahfidz Qur'an · SMPIP Baitul Maal</span>
+    </div>
+  </footer>
+
+  <!-- ===== LIGHTBOX overlay ===== -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" src="" alt="foto kenangan">
+  </div>
+
+  <script>
+    // ----- SMOOTH SCROLLING (untuk tombol "Lihat Kenangan") -----
+    document.querySelector('.btn-kenangan')?.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector('#gallery');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    // ----- LIGHTBOX (pop-up foto) -----
+    function openLightbox(cardElement) {
+      const img = cardElement.querySelector('img');
+      if (!img) return;
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      if (lightbox && lightboxImg) {
+        // ambil src dari img di dalam kartu
+        const src = img.getAttribute('src');
+        if (src) {
+          lightboxImg.setAttribute('src', src);
+          lightbox.classList.add('active');
+          document.body.style.overflow = 'hidden'; // prevent scroll
+        }
+      }
+    }
+
+    // tutup lightbox (via tombol X atau klik background)
+    function closeLightbox(e) {
+      const lightbox = document.getElementById('lightbox');
+      if (!lightbox) return;
+
+      // jika klik di background (selain gambar), atau tombol close
+      if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+        const lightboxImg = document.getElementById('lightbox-img');
+        if (lightboxImg) lightboxImg.setAttribute('src', '');
+      }
+    }
+
+    // tambahan: tekan ESC untuk menutup lightbox
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox && lightbox.classList.contains('active')) {
+          lightbox.classList.remove('active');
+          document.body.style.overflow = '';
+          const lightboxImg = document.getElementById('lightbox-img');
+          if (lightboxImg) lightboxImg.setAttribute('src', '');
+        }
+      }
+    });
+
+    // highlight: setiap kartu foto diklik (pembesaran) via onclick di img-wrapper
+    // pastikan tidak konflik dengan hover
+  </script>
+</body>
+</html>
